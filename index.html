@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shadman Amin | Black Neon Portfolio</title>
+  <style>
+    * { 
+      margin: 0; 
+      padding: 0; 
+      box-sizing: border-box; 
+      font-family: 'Poppins', sans-serif; 
+    }
+    
+    body { 
+      background: #000; 
+      color: #fff; 
+      line-height: 1.6; 
+      overflow-x: hidden;
+    }
+    
+    a { 
+      text-decoration: none; 
+      color: inherit; 
+    }
+    
+    /* Header & Navigation */
+    header { 
+      background: rgba(17, 17, 17, 0.95); 
+      padding: 20px; 
+      position: fixed; 
+      width: 100%; 
+      top: 0; 
+      z-index: 999; 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      box-shadow: 0 0 15px #0ff;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+    
+    header.scrolled {
+      padding: 15px 20px;
+    }
+    
+    header h1 { 
+      color: #0ff; 
+      text-shadow: 0 0 10px #0ff;
+      font-size: 1.8rem;
+      transition: all 0.3s ease;
+    }
+    
+    nav { 
+      display: flex;
+    }
+    
+    nav a { 
+      margin: 0 15px; 
+      color: #ccc; 
+      transition: 0.3s; 
+      position: relative;
+      font-weight: 500;
+    }
+    
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #0ff;
+      box-shadow: 0 0 8px #0ff;
+      transition: width 0.3s ease;
+    }
+    
+    nav a:hover { 
+      color: #0ff; 
+      text-shadow: 0 0 8px #0ff; 
+    }
+    
+    nav a:hover::after {
+      width: 100%;
+    }
+    
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+    
+    .menu-toggle span {
+      width: 30px;
+      height: 3px;
+      background: #0ff;
+      margin: 3px 0;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 5px #0ff;
+    }
+    
+    /* Sections */
+    section { 
+      min-height: 100vh; 
+      padding: 100px 20px; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      flex-direction: column; 
+      text-align: center; 
+      position: relative;
+    }
+    
+    /* Hero Section */
+    .hero { 
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), url('https://source.unsplash.com/1600x900/?technology,neon') center/cover no-repeat fixed;
+      position: relative; 
+    }
+    
+    .hero-content { 
+      position: relative; 
+      z-index: 1; 
+      max-width: 800px;
+      animation: fadeIn 1.5s ease;
+    }
+    
+    .hero h2 { 
+      font-size: 3.5rem; 
+      color: #0ff; 
+      text-shadow: 0 0 15px #0ff; 
+      margin-bottom: 20px;
+    }
+    
+    .hero p { 
+      font-size: 1.5rem; 
+      margin-top: 10px; 
+      margin-bottom: 30px;
+    }
+    
+    .btn { 
+      display: inline-block; 
+      margin-top: 20px; 
+      padding: 12px 30px; 
+      border: 2px solid #0ff; 
+      border-radius: 30px; 
+      color: #0ff; 
+      transition: 0.3s; 
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+    
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: #0ff;
+      transition: all 0.4s ease;
+      z-index: -1;
+    }
+    
+    .btn:hover { 
+      color: #000; 
+      box-shadow: 0 0 25px #0ff; 
+    }
+    
+    .btn:hover::before {
+      left: 0;
+    }
+    
+    /* About Section */
+    .about { 
+      background: #111; 
+    }
+    
+    .about-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .about-img {
+      flex: 1;
+      min-width: 300px;
+    }
+    
+    .about img { 
+      width: 300px; 
+      height: 300px;
+      border-radius: 50%; 
+      margin-bottom: 20px; 
+      box-shadow: 0 0 30px #0ff;
+      object-fit: cover;
+      transition: all 0.5s ease;
+    }
+    
+    .about img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 40px #0ff;
+    }
+    
+    .about-text {
+      flex: 2;
+      min-width: 300px;
+      text-align: left;
+    }
+    
+    .about h2, .portfolio h2, .contact h2, .skills h2 {
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+      color: #0ff;
+      text-shadow: 0 0 15px #0ff;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .about h2::after, .portfolio h2::after, .contact h2::after, .skills h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 3px;
+      background: #0ff;
+      box-shadow: 0 0 10px #0ff;
+    }
+    
+    .about p { 
+      font-size: 1.2rem; 
+      margin-bottom: 20px;
+      max-width: 600px;
+    }
+    
+    /* Skills Section */
+    .skills {
+      background: #0a0a0a;
+    }
+    
+    .skills-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      width: 100%;
+      max-width: 1200px;
+      margin-top: 40px;
+    }
+    
+    .skill {
+      background: rgba(17, 17, 17, 0.8);
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+      transition: all 0.3s ease;
+    }
+    
+    .skill:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.4);
+    }
+    
+    .skill i {
+      font-size: 3rem;
+      color: #0ff;
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px #0ff;
+    }
+    
+    .skill h3 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: #0ff;
+    }
+    
+    .skill p {
+      font-size: 1rem;
+    }
+    
+    /* Portfolio Section */
+    .portfolio { 
+      background: #111; 
+    }
+    
+    .portfolio-gallery { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+      gap: 30px; 
+      margin-top: 50px;
+      width: 100%;
+      max-width: 1200px;
+    }
+    
+    .portfolio-item { 
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+      transition: all 0.3s ease;
+    }
+    
+    .portfolio-item img { 
+      width: 100%; 
+      height: 250px;
+      object-fit: cover;
+      transition: 0.5s ease;
+    }
+    
+    .portfolio-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transition: all 0.3s ease;
+      padding: 20px;
+    }
+    
+    .portfolio-item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.6);
+    }
+    
+    .portfolio-item:hover img {
+      transform: scale(1.1);
+    }
+    
+    .portfolio-item:hover .portfolio-overlay {
+      opacity: 1;
+    }
+    
+    .portfolio-overlay h3 {
+      color: #0ff;
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px #0ff;
+    }
+    
+    .portfolio-overlay p {
+      margin-bottom: 15px;
+    }
+    
+    .portfolio-link {
+      color: #0ff;
+      border: 1px solid #0ff;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+    
+    .portfolio-link:hover {
+      background: #0ff;
+      color: #000;
+      box-shadow: 0 0 15px #0ff;
+    }
+    
+    /* Contact Section */
+    .contact { 
+      background: #0a0a0a;
+    }
+    
+    .contact p {
+      font-size: 1.2rem;
+      margin-bottom: 40px;
+      max-width: 600px;
+    }
+    
+    .socials { 
+      margin-top: 15px; 
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+    
+    .socials a { 
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(17, 17, 17, 0.8);
+      font-size: 24px; 
+      color: #0ff; 
+      transition: 0.3s; 
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .socials a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #0ff;
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: -1;
+    }
+    
+    .socials a:hover { 
+      color: #000; 
+      transform: translateY(-5px);
+      box-shadow: 0 0 25px #0ff; 
+    }
+    
+    .socials a:hover::before {
+      opacity: 1;
+    }
+    
+    /* Footer */
+    footer { 
+      background: #111; 
+      text-align: center; 
+      padding: 30px 20px; 
+      box-shadow: 0 -2px 10px #0ff; 
+    }
+    
+    footer p {
+      font-size: 1rem;
+    }
+    
+    /* WhatsApp Button */
+    .whatsapp { 
+      position: fixed; 
+      bottom: 20px; 
+      right: 20px; 
+      background: #25D366; 
+      color: #fff; 
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%; 
+      font-size: 28px; 
+      box-shadow: 0 0 20px #25D366; 
+      transition: 0.3s; 
+      z-index: 99;
+      animation: pulse 2s infinite;
+    }
+    
+    .whatsapp:hover { 
+      background: #128C7E; 
+      box-shadow: 0 0 25px #25D366; 
+      transform: scale(1.1);
+    }
+    
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+      70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .hero h2 {
+        font-size: 2.8rem;
+      }
+      
+      .about-container {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .about-text {
+        text-align: center;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      header {
+        padding: 15px;
+      }
+      
+      header h1 {
+        font-size: 1.5rem;
+      }
+      
+      nav {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 70px);
+        background: rgba(17, 17, 17, 0.95);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: all 0.5s ease;
+        backdrop-filter: blur(10px);
+      }
+      
+      nav.active {
+        left: 0;
+      }
+      
+      nav a {
+        margin: 15px 0;
+        font-size: 1.2rem;
+      }
+      
+      .menu-toggle {
+        display: flex;
+      }
+      
+      .menu-toggle.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 8px);
+      }
+      
+      .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+      }
+      
+      .menu-toggle.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -8px);
+      }
+      
+      .hero h2 {
+        font-size: 2.2rem;
+      }
+      
+      .hero p {
+        font-size: 1.2rem;
+      }
+      
+      section {
+        padding: 80px 15px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .hero h2 {
+        font-size: 1.8rem;
+      }
+      
+      .btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+      }
+      
+      .about img {
+        width: 200px;
+        height: 200px;
+      }
+      
+      .portfolio-gallery {
+        grid-template-columns: 1fr;
+      }
+      
+      .socials a {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <header id="header">
+    <h1>Shadman Amin</h1>
+    <div class="menu-toggle" id="menuToggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <nav id="nav">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h2>Creative Designer & Developer</h2>
+      <p>Crafting sleek, neon-inspired digital experiences</p>
+      <a href="#portfolio" class="btn">View My Work</a>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about-container">
+      <div class="about-img">
+        <img src="my image.jpeg" alt="Shadman">
+      </div>
+      <div class="about-text">
+        <h2>About Me</h2>
+        <p>I'm Shadman Amin, a passionate designer, freelancer, and developer with expertise in creating visually striking, responsive, and professional websites, logos, and digital assets. My work blends innovation with aesthetics to ensure your brand shines.</p>
+        <p>With a keen eye for detail and a commitment to excellence, I strive to deliver solutions that not only meet but exceed client expectations. Let's bring your vision to life!</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="skills" id="skills">
+    <h2>My Skills</h2>
+    <div class="skills-container">
+      <div class="skill">
+        <i class="fas fa-code"></i>
+        <h3>Web Development</h3>
+        <p>Creating responsive, modern websites using HTML, CSS, JavaScript and various frameworks.</p>
+      </div>
+      <div class="skill">
+        <i class="fas fa-paint-brush"></i>
+        <h3>UI/UX Design</h3>
+        <p>Designing intuitive user interfaces with exceptional user experience principles in mind.</p>
+      </div>
+      <div class="skill">
+        <i class="fas fa-mobile-alt"></i>
+        <h3>Responsive Design</h3>
+        <p>Building websites that work flawlessly across all devices and screen sizes.</p>
+      </div>
+      <div class="skill">
+        <i class="fas fa-pencil-alt"></i>
+        <h3>Graphic Design</h3>
+        <p>Creating stunning visual elements, logos, and branding materials that make an impact.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="portfolio" id="portfolio">
+    <h2>My Portfolio</h2>
+    <div class="portfolio-gallery">
+      <div class="portfolio-item">
+        <img src="webdesign.png" alt="Web Design">
+        <div class="portfolio-overlay">
+          <h3>Web Design Project</h3>
+          <p>Modern website design with neon aesthetics</p>
+          <a href="#" class="portfolio-link">View Project</a>
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <img src="web app.png" alt="Development">
+        <div class="portfolio-overlay">
+          <h3>Development Project</h3>
+          <p>Custom web application with interactive elements</p>
+          <a href="#" class="portfolio-link">View Project</a>
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <img src="graphics.png" alt="Graphic Design">
+        <div class="portfolio-overlay">
+          <h3>Branding Project</h3>
+          <p>Complete brand identity design</p>
+          <a href="#" class="portfolio-link">View Project</a>
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <img src="digital art.png" alt="Digital Art">
+        <div class="portfolio-overlay">
+          <h3>Digital Art Project</h3>
+          <p>Neon-inspired digital artwork</p>
+          <a href="#" class="portfolio-link">View Project</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Contact Me</h2>
+    <p>Let's build something amazing together! Reach me through my social links below.</p>
+    <div class="socials">
+      <a href="https://www.linkedin.com/in/shadman-amin-5a5498208" target="_blank"><i class="fab fa-linkedin"></i></a>
+      <a href="https://www.facebook.com/profile.php?id=100092456137251" target="_blank"><i class="fab fa-facebook"></i></a>
+      <a href="https://www.instagram.com/shadmanaminktk38/" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.tiktok.com/@sitsabirabad?is_from_webapp=1&sender_device=pc" target="_blank"><i class="fab fa-tiktok"></i></a>
+      <a href="https://www.fiverr.com/users/shadmanamin0007/seller_dashboard" target="_blank"><i class="fas fa-briefcase"></i></a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Shadman Amin. All Rights Reserved.</p>
+  </footer>
+
+  <a href="https://wa.me/923319344080" class="whatsapp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('nav');
+    
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('active');
+      nav.classList.toggle('active');
+    });
+    
+    // Close menu when clicking on a link
+    const navLinks = document.querySelectorAll('nav a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        menuToggle.classList.remove('active');
+        nav.classList.remove('active');
+      });
+    });
+    
+    // Header scroll effect
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+    
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
